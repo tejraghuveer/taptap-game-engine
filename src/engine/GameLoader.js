@@ -1,21 +1,24 @@
 // GameLoader.js
+//
+// Vanilla JS loader for the games that actually exist in this repo.
+// The old version was a React component importing AdventureGame,
+// PuzzleGame and ShooterGame from ./components/, but those files
+// were never added, so it could not run. The working game here is
+// the grid game started from src/index.js (config gameType: "grid").
 
-import React from 'react';
-import AdventureGame from './components/AdventureGame';
-import PuzzleGame from './components/PuzzleGame';
-import ShooterGame from './components/ShooterGame';
+export function loadGame(gameType, root, startGridGame) {
+  if (gameType === "grid" && typeof startGridGame === "function") {
+    startGridGame();
+    return true;
+  }
 
-const GameLoader = ({ gameType }) => {
-    switch (gameType) {
-        case 'adventure':
-            return <AdventureGame />;
-        case 'puzzle':
-            return <PuzzleGame />;
-        case 'shooter':
-            return <ShooterGame />;
-        default:
-            return <div>Game type not found!</div>;
-    }
-};
+  root.innerHTML = "";
+  const message = document.createElement("div");
+  message.className = "game-not-found";
+  message.innerText =
+    'Game type "' + gameType + '" is not available yet. Try "grid".';
+  root.appendChild(message);
+  return false;
+}
 
-export default GameLoader;
+export default loadGame;
