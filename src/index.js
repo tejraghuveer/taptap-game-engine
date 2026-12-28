@@ -1,5 +1,7 @@
 // src/index.js
 
+import { loadGame } from "./engine/GameLoader.js";
+
 async function startEngine() {
   console.log("Engine starting...");
 
@@ -49,14 +51,15 @@ async function startEngine() {
     root.appendChild(container);
   }
 
-  renderGame();
-
   // Engine loop
   function loop() {
     requestAnimationFrame(loop);
   }
 
-  loop();
+  // Only start the loop if the configured game actually loaded.
+  if (loadGame(config.gameType, root, renderGame)) {
+    loop();
+  }
 }
 
 startEngine();
